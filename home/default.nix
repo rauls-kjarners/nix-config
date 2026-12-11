@@ -6,6 +6,8 @@
 
 let
   flakePath = "${config.home.homeDirectory}/Projects/nix-config";
+  k9sDir =
+    if pkgs.stdenv.hostPlatform.isDarwin then "Library/Application Support/k9s" else ".config/k9s";
 in
 {
   # Core packages for both platforms
@@ -274,6 +276,10 @@ in
         ".config/lazygit/config.yml"
     }".source =
       config.lib.file.mkOutOfStoreSymlink "${flakePath}/home/configs/lazygit/config.yml";
+    "${k9sDir}/config.yaml".source =
+      config.lib.file.mkOutOfStoreSymlink "${flakePath}/home/configs/k9s/config.yaml";
+    "${k9sDir}/skins/gruvbox-material-dark.yaml".source =
+      config.lib.file.mkOutOfStoreSymlink "${flakePath}/home/configs/k9s/skins/gruvbox-material-dark.yaml";
 
     # Custom AI Agents & Global Rules
     ".omp/agent/RULES.md".source =

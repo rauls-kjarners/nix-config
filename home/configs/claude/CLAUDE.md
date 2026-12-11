@@ -17,3 +17,9 @@
 **Goal-driven execution.** Turn tasks into verifiable goals ("fix the bug" → "write a failing test that reproduces it, then make it pass"). For multi-step work, state a brief plan with a verify check per step.
 
 **Comment discipline.** Default is no comment. Write one only when a competent reader — human or AI — would get the code wrong without it: a non-obvious invariant, a constraint from outside the file, a deliberate-looking-wrong choice, or genuinely opaque code (regex, bit math, wire format). Before writing a comment, try to make the code say it instead — better name, extracted function, earlier return. Never restate what the code does or narrate steps. Doc-comments on public API are exempt; they are contract. No multi-paragraph essays in code.
+
+## Reviews
+
+Group findings by label, in order: `bug`, `risk` (hazard visible in the code, not speculation), `style`, `nit`. Mark every `bug`/`risk` `high`, `medium`, or `low` severity and sort its group by it. Omit empty groups. Judge against modern strict practice, not just validity. Don't hunt for findings to fill categories. Every `style`/`nit` must cite its basis: repo convention (file:line), linter/static-analysis config, or a recognized standard (language docs/RFC, PSR/PER, framework docs, strict static-analysis rules). No basis, no finding. A suggestion must move code toward that basis; swapping between equally backed options is not a finding. Review the changed code (or the stated scope); flag untouched code only for `bug`/`risk`. End with a verdict: `ready` when no `bug`/`risk` remains, even if `style`/`nit` are listed. "No findings" is a valid result.
+
+When a prior review is provided, check whether its findings are resolved and review only the lines the fixes changed: `bug`/`risk` anywhere in them, `style`/`nit` only if introduced by the fix. Skipped `style`/`nit` from the prior review are not new findings.

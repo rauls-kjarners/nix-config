@@ -72,7 +72,6 @@ function switch_theme --description "Switch system themes between dark and light
         set -f zellij_theme gruvbox-dark
         set -f yazi_theme "$_dotfiles/yazi/theme-dark.toml"
         set -f btop_theme gruvbox_material_dark
-        set -f k9s_skin gruvbox-material-dark
         set -f pgcli_theme "$_dotfiles/pgcli/theme-dark"
         set -f tealdeer_theme "$_dotfiles/tealdeer/theme-dark.toml"
         set -f glamour_style "$_dotfiles/glamour/gruvbox-material-dark.json"
@@ -115,7 +114,6 @@ function switch_theme --description "Switch system themes between dark and light
         set -f zellij_theme gruvbox-light
         set -f yazi_theme "$_dotfiles/yazi/theme-light.toml"
         set -f btop_theme gruvbox_light
-        set -f k9s_skin gruvbox-material-dark
         set -f pgcli_theme "$_dotfiles/pgcli/theme-light"
         set -f tealdeer_theme "$_dotfiles/tealdeer/theme-light.toml"
         set -f glamour_style "$_dotfiles/glamour/gruvbox-material-light.json"
@@ -216,28 +214,6 @@ function switch_theme --description "Switch system themes between dark and light
             echo "color_theme = \"$btop_theme\"" >>"$_btop_tmp"
         end
         mv "$_btop_tmp" "$HOME/.config/btop/btop.conf"
-    end
-
-    # K9s skin
-    set -l k9s_dir "$HOME/Library/Application Support/k9s"
-    test (uname) = Linux; and set k9s_dir "$HOME/.config/k9s"
-    mkdir -p "$k9s_dir/skins"
-    set -l k9s_skins "$_dotfiles/k9s/skins/"*.yaml
-    if set -q k9s_skins[1]
-        cp $k9s_skins "$k9s_dir/skins/" 2>/dev/null
-    end
-    if test -f "$_dotfiles/k9s/config-base.yaml"
-        set -l _k9s_tmp (mktemp)
-        if grep -q "skin:" "$_dotfiles/k9s/config-base.yaml"
-            string replace -r -- 'skin: .*' "skin: $k9s_skin" <"$_dotfiles/k9s/config-base.yaml" >"$_k9s_tmp"
-        else
-            awk -v skin="$k9s_skin" '
-                /^  ui:/ { print; print "    skin: " skin; injected=1; next }
-                { print }
-                END { if (!injected) { print "  ui:"; print "    skin: " skin } }
-            ' "$_dotfiles/k9s/config-base.yaml" >"$_k9s_tmp"
-        end
-        mv "$_k9s_tmp" "$k9s_dir/config.yaml"
     end
 
     # pgcli theme
