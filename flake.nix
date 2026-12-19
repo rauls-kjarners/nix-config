@@ -34,6 +34,11 @@
       url = "github:cachix/git-hooks.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    treefmt-nix = {
+      url = "github:numtide/treefmt-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -45,6 +50,7 @@
       nixos-wsl,
       nix-homebrew,
       git-hooks,
+      treefmt-nix,
       ...
     }@inputs:
     let
@@ -57,6 +63,7 @@
         systemMac
       ];
       forAllSystems = nixpkgs.lib.genAttrs systems;
+      treefmtFor = system: treefmt-nix.lib.evalModule nixpkgs.legacyPackages.${system} ./treefmt.nix;
 
       # Temporary overlay until nixpkgs updates mise past 2026.11.6 (needed for lockfile v5).
       # Falls back to nixpkgs automatically once prev.mise >= version; remove when obsolete.
@@ -174,35 +181,17 @@
         };
       };
 
-      formatter = forAllSystems (
-        system:
-        let
-          pkgs = nixpkgs.legacyPackages.${system};
-        in
-        pkgs.writeShellApplication {
-          name = "nixfmt-wrapper";
-          runtimeInputs = [
-            pkgs.nixfmt
-            pkgs.findutils
-          ];
-          text = ''
-            find "$@" -type f -name "*.nix" -exec nixfmt {} +
-          '';
-        }
-      );
+      formatter = forAllSystems (system: (treefmtFor system).config.build.wrapper);
 
       checks = forAllSystems (system: {
         pre-commit = git-hooks.lib.${system}.run {
           src = ./.;
           hooks = {
-            nixfmt.enable = true;
-            statix.enable = true;
-            deadnix = {
+            treefmt = {
               enable = true;
-              settings.noLambdaArg = true;
-              settings.noLambdaPatternNames = true;
+              package = (treefmtFor system).config.build.wrapper;
             };
-            shellcheck.enable = true;
+            statix.enable = true;
           };
         };
       });
@@ -210,7 +199,7 @@
       devShells = forAllSystems (system: {
         default = nixpkgs.legacyPackages.${system}.mkShell {
           inherit (self.checks.${system}.pre-commit) shellHook;
-          buildInputs = self.checks.${system}.pre-commit.enabledPackages;
+          packages = self.checks.${system}.pre-commit.enabledPackages;
         };
       });
     };
