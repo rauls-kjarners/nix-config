@@ -12,7 +12,7 @@ set -gx COLORTERM truecolor
 
 # Point Docker-compatible tools (lazydocker, k9s) to the Podman socket on Linux
 if test (uname) = Linux; and type -q podman
-    set -gx DOCKER_HOST "unix:///run/user/(id -u)/podman/podman.sock"
+    set -gx DOCKER_HOST "unix://$XDG_RUNTIME_DIR/podman/podman.sock"
 end
 
 if status is-interactive

@@ -42,7 +42,7 @@
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
-  # Rootless podman with docker-compat socket
+  # Rootless podman; NixOS also enables the per-user podman.socket that DOCKER_HOST targets
   virtualisation.podman = {
     enable = true;
     dockerCompat = true;

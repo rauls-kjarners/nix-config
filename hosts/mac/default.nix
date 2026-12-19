@@ -14,7 +14,6 @@
       "root"
       "rauls.kjarners"
     ];
-    auto-optimise-store = true;
     substituters = [
       "https://cache.nixos.org"
       "https://nix-community.cachix.org"
@@ -24,6 +23,8 @@
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
     ];
   };
+  # auto-optimise-store corrupts the store on macOS (NixOS/nix#7273)
+  nix.optimise.automatic = true;
   # macOS GC uses launchd interval format, not systemd dates
   nix.gc = {
     automatic = true;
@@ -116,8 +117,8 @@
   # Replaces bouk/dark-mode-notify (no formula) with cormacrelf/dark-notify.
 
   # Homebrew 4.4.0+ requires explicitly trusting third-party taps.
-  # This activation script runs before the homebrew bundle is evaluated.
-  system.activationScripts.trustHomebrewTaps.text = ''
+  # nix-darwin runs only fixed-name activation scripts; preActivation runs before homebrew.
+  system.activationScripts.preActivation.text = ''
     if [ -x "/opt/homebrew/bin/brew" ]; then
       sudo -H -u "rauls.kjarners" /opt/homebrew/bin/brew trust cormacrelf/tap >/dev/null 2>&1 || true
     fi
