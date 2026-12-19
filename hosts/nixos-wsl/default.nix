@@ -48,5 +48,5 @@
 
   home-manager.users.${user.name} = ../../home/nixos-wsl.nix;
 
-  system.stateVersion = "23.11";
+  system.stateVersion = "27.05";
 }

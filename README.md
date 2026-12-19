@@ -6,17 +6,22 @@ Nix flake for two machines: NixOS-WSL (`nixos-wsl`) and macOS (`macbook`, nix-da
 
 ## Deploy
 
-The first deploy uses the `path:` flake type, because `git` and `nh` are not installed yet.
+Clone this repository to `~/Projects/nix-config`. The out-of-store links point to that path.
+
+The first deploy enables flakes for one command and uses the `path:` flake type, because `git` and `nh` are not installed yet.
 
 ```sh
-# WSL
-sudo nixos-rebuild switch --flake path:.#nixos-wsl
+# NixOS-WSL (default user nixos)
+sudo env NIX_CONFIG="experimental-features = nix-command flakes" \
+  nixos-rebuild switch --flake path:.#nixos-wsl
 
-# macOS (install Nix and Homebrew first)
-sudo darwin-rebuild switch --flake path:.#macbook
+# macOS: install Nix with the upstream installer first; nix-darwin manages it from then on.
+# nix-homebrew installs Homebrew.
+sudo env NIX_CONFIG="experimental-features = nix-command flakes" \
+  nix run github:nix-darwin/nix-darwin#darwin-rebuild -- switch --flake path:.#macbook
 ```
 
-After that, use `just switch`, or `just update` to also update the flake inputs.
+Then run `just setup-nvim`. After that, use `just switch`, or `just update` to also update the flake inputs.
 
 ## Layout
 

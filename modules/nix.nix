@@ -1,6 +1,9 @@
 { user, ... }:
 
 {
+  # Flakes only; nixpkgs on NIX_PATH and in the registry comes from the flake input.
+  nix.channel.enable = false;
+
   nix.settings = {
     experimental-features = [
       "nix-command"

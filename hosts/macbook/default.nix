@@ -50,7 +50,6 @@
   nix-homebrew = {
     enable = true;
     user = user.name;
-    autoMigrate = true;
     mutableTaps = true;
   };
 
