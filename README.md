@@ -66,7 +66,7 @@ Theme-dependent configs are not linked. `switch_theme` writes them from `<app>/{
 
 ## Language runtimes
 
-Nix provides the global default runtimes (`home/modules/packages.nix`). Neovim's Mason installs language servers and linters into `~/.local/share/nvim/mason/bin`, which comes first on PATH. Projects pin their own versions with mise (`mise.toml`), which takes precedence inside the project.
+Nix provides the global default runtimes (`home/modules/packages.nix`). Neovim's Mason installs language servers and linters into `~/.local/share/nvim/mason/bin`, which comes before the Nix profiles on PATH. Projects pin their own versions with mise (`mise.toml`), which takes precedence inside the project.
 
 ## Theme switching
 

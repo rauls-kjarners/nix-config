@@ -39,7 +39,15 @@ in
           runHook postInstall
         '';
 
-        meta = prev.mise.meta // {
+        meta = {
+          inherit (prev.mise.meta)
+            description
+            homepage
+            license
+            mainProgram
+            ;
+          changelog = "https://github.com/jdx/mise/releases/tag/v${version}";
+          platforms = builtins.attrNames sources;
           sourceProvenance = [ prev.lib.sourceTypes.binaryNativeCode ];
         };
       }
