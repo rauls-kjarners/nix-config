@@ -41,7 +41,7 @@ Home Manager links each file in one of two ways:
 - **Out-of-store link** (`mkConfigLink`) for configs that apps edit, or that you edit often. The link points into this repository, so changes apply at once and show in `git status`.
 - **Store copy** for configs that only change through this repository.
 
-Theme-dependent configs are not linked. `switch_theme` builds them from `<app>/base.<ext>` and `<app>/{dark,light}.<ext>`.
+Theme-dependent configs are not linked. `switch_theme` writes them from `<app>/{dark,light}.<ext>`, joined to `<app>/base.<ext>` where the app has one.
 
 ## Commands
 
@@ -58,6 +58,10 @@ Theme-dependent configs are not linked. `switch_theme` builds them from `<app>/b
 | `just clean-nvim`            | Delete Neovim data, state and cache                                       |
 | `just symlink-windows`       | WSL: link WezTerm and Tridactyl configs on Windows (UAC prompt)           |
 | `just install-fonts-windows` | WSL: install JetBrains Mono Nerd Font on Windows                          |
+
+## Language runtimes
+
+Nix provides the global default runtimes and language servers (`home/modules/packages.nix`). Projects pin their own versions with mise (`mise.toml`), which takes precedence inside the project.
 
 ## Theme switching
 
