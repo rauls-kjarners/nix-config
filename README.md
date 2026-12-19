@@ -71,7 +71,7 @@ Nix provides the global default runtimes and language servers (`home/modules/pac
 ## Theme switching
 
 - WezTerm follows the OS appearance itself.
-- `switch_theme dark|light` (fish) sets the theme for fish, fzf, bat, delta, glamour, btop, lazydocker, yazi, pgcli, tealdeer and zellij. Running zellij sessions switch live.
+- `switch_theme dark|light` (fish) sets the theme for fish, fzf, bat, delta, glamour, btop, lazydocker, yazi, pgcli, tealdeer and zellij. Running zellij sessions switch live. New shells skip the rewrite when the theme is unchanged; `--force` rewrites anyway after you edit the theme sources, and the `dark` and `light` aliases pass it.
 - Each new shell calls `switch_theme` with the OS appearance. On macOS, a `dark-notify` launchd agent also calls it on every appearance change. On WSL, use the `dark` and `light` aliases.
 
 ## Windows host (WSL)

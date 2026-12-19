@@ -52,8 +52,8 @@
       lzs = "lazysql";
       zj = "zellij attach -c main";
       agya = "agy --dangerously-skip-permissions";
-      dark = "switch_theme dark";
-      light = "switch_theme light";
+      dark = "switch_theme --force dark";
+      light = "switch_theme --force light";
     };
     plugins = [
       {

@@ -26,7 +26,6 @@
     pkgs.mermaid-cli
     pkgs.pre-commit
     pkgs.ripgrep
-    pkgs.shellcheck
     pkgs.tealdeer
 
     pkgs.htmlq
@@ -37,11 +36,9 @@
     pkgs.curl
     pkgs.gzip
     pkgs.luarocks
-    pkgs.markdownlint-cli2
     pkgs.nixfmt
     pkgs.python3
     pkgs.statix
-    pkgs.stylua
     pkgs.unzip
     pkgs.wget
 
@@ -62,11 +59,8 @@
     pkgs.bun
     pkgs.cargo
     pkgs.go
-    pkgs.gopls
-    pkgs.nil
     pkgs.nodejs
     pkgs.phpactor
-    pkgs.typescript-language-server
     pkgs.uv
   ];
 

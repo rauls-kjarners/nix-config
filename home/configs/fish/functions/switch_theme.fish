@@ -1,14 +1,16 @@
 function switch_theme --description "Switch system themes between dark and light"
+    argparse force -- $argv; or return
     set theme $argv[1]
 
     if not contains -- "$theme" dark light
-        echo "Usage: switch_theme dark|light"
+        echo "Usage: switch_theme [--force] dark|light"
         return 1
     end
 
     # Fast path for every new shell. The zellij config check catches a recorded
-    # theme whose generated files were lost or overwritten.
-    if test "$theme" = "$_switch_theme_active"
+    # theme whose generated files were lost or overwritten; --force rewrites
+    # them after the sources change.
+    if not set -q _flag_force; and test "$theme" = "$_switch_theme_active"
         set -l _expected_zj_theme gruvbox-dark
         if test "$theme" = light
             set _expected_zj_theme gruvbox-light

@@ -2,30 +2,24 @@
 
 cwd = { fg = "#45707a", italic = true }
 
-# Hovered
 hovered = { bg = "#f2e5bc" }
 preview_hovered = { bg = "#f2e5bc" }
 
-# Find
 find_keyword = { fg = "#fbf1c7", bg = "#c35e0a", bold = true }
 find_position = { fg = "#4c7a5d", bg = "#f2e5bc", bold = true }
 
-# Marker
 marker_copied = { fg = "#6c782e", bg = "#6c782e" }
 marker_cut = { fg = "#c14a4a", bg = "#c14a4a" }
 marker_marked = { fg = "#945e80", bg = "#945e80" }
 marker_selected = { fg = "#45707a", bg = "#45707a" }
 
-# Count
 count_copied = { fg = "#fbf1c7", bg = "#6c782e" }
 count_cut = { fg = "#fbf1c7", bg = "#c14a4a" }
 count_selected = { fg = "#fbf1c7", bg = "#45707a" }
 
-# Border
 border_symbol = "│"
 border_style = { fg = "#4c7a5d" }
 
-# Tab
 [tabs]
 active = { fg = "#ebdbb2", bg = "#45707a" }
 inactive = { fg = "#45707a", bg = "#ebdbb2" }
@@ -45,12 +39,10 @@ overall = { fg = "#3c3836", bg = "#fbf1c7" }
 sep_left = { open = "", close = "" }
 sep_right = { open = "", close = "" }
 
-# Progress
 progress_label = { fg = "#3c3836", bold = true }
 progress_normal = { fg = "#45707a", bg = "#f2e5bc" }
 progress_error = { fg = "#c14a4a", bg = "#f2e5bc" }
 
-# Permissions
 perm_type = { fg = "#45707a" }
 perm_read = { fg = "#b47109" }
 perm_write = { fg = "#c14a4a" }
@@ -62,14 +54,12 @@ border = { fg = "#4c7a5d" }
 active = { fg = "#3c3836", bg = "#f2e5bc" }
 inactive = { fg = "#3c3836" }
 
-# Input
 [input]
 border = { fg = "#4c7a5d" }
 title = { fg = "#4c7a5d" }
 value = { fg = "#945e80" }
 selected = { bg = "#f2e5bc" }
 
-# Completion
 [cmp]
 border = { fg = "#4c7a5d" }
 active = { fg = "#3c3836", bg = "#ebdbb2" }
@@ -79,13 +69,11 @@ icon_file = ""
 icon_folder = ""
 icon_command = ""
 
-# Tasks
 [tasks]
 border = { fg = "#4c7a5d" }
 title = { fg = "#4c7a5d" }
 hovered = { fg = "#3c3836", bg = "#f2e5bc" }
 
-# Which
 [which]
 cols = 3
 mask = { bg = "#fbf1c7" }
@@ -95,7 +83,6 @@ desc = { fg = "#945e80" }
 separator = " ➜ "
 separator_style = { fg = "#7c6f64" }
 
-# Confirm
 [confirm]
 border = { fg = "#4c7a5d" }
 title = { fg = "#4c7a5d" }
@@ -105,12 +92,10 @@ btn_yes = { bg = "#f2e5bc" }
 btn_no = {}
 btn_labels = ["  [Y]es  ", "  (N)o  "]
 
-# Spot
 [spot]
 border = { fg = "#4c7a5d" }
 title = { fg = "#4c7a5d" }
 
-# Notify
 [notify]
 title_info = { fg = "#4c7a5d" }
 title_warn = { fg = "#b47109" }
@@ -120,7 +105,6 @@ icon_error = ""
 icon_warn = ""
 icon_info = ""
 
-# Help
 [help]
 on = { fg = "#6c782e" }
 run = { fg = "#945e80" }
@@ -131,27 +115,18 @@ footer = { fg = "#3c3836", bg = "#f9f5d7" }
 [filetype]
 
 rules = [
-  # Images
   { mime = "image/*", fg = "#b47109" },
 
-  # Media
   { mime = "{audio,video}/*", fg = "#945e80" },
 
-  # Archives
   { mime = "application/*zip", fg = "#c14a4a" },
   { mime = "application/x-{tar,bzip*,7z-compressed,xz,rar}", fg = "#c14a4a" },
 
-  # Documents
   { mime = "application/{pdf,doc,rtf,vnd.*}", fg = "#45707a" },
 
-  # Empty files
-  # { mime = "inode/x-empty", fg = "#c14a4a" },
+  { url = "*", is = "orphan", bg = "#c14a4a" },
+  { url = "*", is = "exec", fg = "#6c782e" },
 
-  # Special files
-  { name = "*", is = "orphan", bg = "#c14a4a" },
-  { name = "*", is = "exec", fg = "#6c782e" },
-
-  # Fallback
-  { name = "*/", fg = "#45707a" },
-  { name = "*", fg = "#3c3836" },
+  { url = "*/", fg = "#45707a" },
+  { url = "*", fg = "#3c3836" },
 ]

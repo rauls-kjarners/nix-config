@@ -20,7 +20,6 @@
     enable = true;
     defaultUser = user.name;
     interop.register = true;
-    wslConf.network.hostname = "nixos-wsl";
   };
 
   nix.settings.auto-optimise-store = true;
