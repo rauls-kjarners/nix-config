@@ -68,13 +68,13 @@ function switch_theme --description "Switch system themes between dark and light
         set -f bat_theme gruvbox-dark
         set -f delta_feature gruvbox-material-dark
         set -f delta_dark true
-        set -f lazydocker_theme "$_dotfiles/lazydocker/theme-dark.yml"
+        set -f lazydocker_theme "$_dotfiles/lazydocker/dark.yml"
         set -f zellij_theme gruvbox-dark
-        set -f yazi_theme "$_dotfiles/yazi/theme-dark.toml"
+        set -f yazi_theme "$_dotfiles/yazi/dark.toml"
         set -f btop_theme gruvbox_material_dark
-        set -f pgcli_theme "$_dotfiles/pgcli/theme-dark"
-        set -f tealdeer_theme "$_dotfiles/tealdeer/theme-dark.toml"
-        set -f glamour_style "$_dotfiles/glamour/gruvbox-material-dark.json"
+        set -f pgcli_theme "$_dotfiles/pgcli/dark"
+        set -f tealdeer_theme "$_dotfiles/tealdeer/dark.toml"
+        set -f glamour_style "$HOME/.config/glamour/dark.json"
     else
         # Gruvbox Material Light (Hard)
         set -f p_normal 3c3836
@@ -110,13 +110,13 @@ function switch_theme --description "Switch system themes between dark and light
         set -f bat_theme gruvbox-light
         set -f delta_feature gruvbox-material-light
         set -f delta_dark false
-        set -f lazydocker_theme "$_dotfiles/lazydocker/theme-light.yml"
+        set -f lazydocker_theme "$_dotfiles/lazydocker/light.yml"
         set -f zellij_theme gruvbox-light
-        set -f yazi_theme "$_dotfiles/yazi/theme-light.toml"
+        set -f yazi_theme "$_dotfiles/yazi/light.toml"
         set -f btop_theme gruvbox_light
-        set -f pgcli_theme "$_dotfiles/pgcli/theme-light"
-        set -f tealdeer_theme "$_dotfiles/tealdeer/theme-light.toml"
-        set -f glamour_style "$_dotfiles/glamour/gruvbox-material-light.json"
+        set -f pgcli_theme "$_dotfiles/pgcli/light"
+        set -f tealdeer_theme "$_dotfiles/tealdeer/light.toml"
+        set -f glamour_style "$HOME/.config/glamour/light.json"
     end
 
     # ---------------------------------------------------------------------------
@@ -183,11 +183,11 @@ function switch_theme --description "Switch system themes between dark and light
     _set_u hydro_color_duration $h_duration
 
     # Lazydocker theme
-    if test -f "$_dotfiles/lazydocker/config-base.yml"
+    if test -f "$_dotfiles/lazydocker/base.yml"
         set -l lazydocker_dir "$HOME/Library/Application Support/lazydocker"
         test (uname) = Linux; and set lazydocker_dir "$HOME/.config/lazydocker"
         mkdir -p "$lazydocker_dir"
-        cat "$_dotfiles/lazydocker/config-base.yml" "$lazydocker_theme" >"$lazydocker_dir/config.yml"
+        cat "$_dotfiles/lazydocker/base.yml" "$lazydocker_theme" >"$lazydocker_dir/config.yml"
     end
 
     # Yazi theme
@@ -205,37 +205,37 @@ function switch_theme --description "Switch system themes between dark and light
     if set -q btop_themes[1]
         cp $btop_themes "$HOME/.config/btop/themes/" 2>/dev/null
     end
-    if test -f "$_dotfiles/btop/btop-base.conf"
+    if test -f "$_dotfiles/btop/base.conf"
         set -l _btop_tmp (mktemp)
-        if grep -q "^color_theme =" "$_dotfiles/btop/btop-base.conf"
-            string replace -r -- '^color_theme = .*' "color_theme = \"$btop_theme\"" <"$_dotfiles/btop/btop-base.conf" >"$_btop_tmp"
+        if grep -q "^color_theme =" "$_dotfiles/btop/base.conf"
+            string replace -r -- '^color_theme = .*' "color_theme = \"$btop_theme\"" <"$_dotfiles/btop/base.conf" >"$_btop_tmp"
         else
-            cat "$_dotfiles/btop/btop-base.conf" >"$_btop_tmp"
+            cat "$_dotfiles/btop/base.conf" >"$_btop_tmp"
             echo "color_theme = \"$btop_theme\"" >>"$_btop_tmp"
         end
         mv "$_btop_tmp" "$HOME/.config/btop/btop.conf"
     end
 
     # pgcli theme
-    if test -f "$_dotfiles/pgcli/config-base"
+    if test -f "$_dotfiles/pgcli/base"
         mkdir -p "$HOME/.config/pgcli"
-        cat "$_dotfiles/pgcli/config-base" "$pgcli_theme" >"$HOME/.config/pgcli/config"
+        cat "$_dotfiles/pgcli/base" "$pgcli_theme" >"$HOME/.config/pgcli/config"
     end
 
     # tealdeer theme
-    if test -f "$_dotfiles/tealdeer/config-base.toml"
+    if test -f "$_dotfiles/tealdeer/base.toml"
         mkdir -p "$HOME/.config/tealdeer"
-        cat "$_dotfiles/tealdeer/config-base.toml" "$tealdeer_theme" >"$HOME/.config/tealdeer/config.toml"
+        cat "$_dotfiles/tealdeer/base.toml" "$tealdeer_theme" >"$HOME/.config/tealdeer/config.toml"
     end
 
     # Zellij theme (live hot-swap — Zellij reloads config.kdl automatically on macOS,
     # but on Linux cat > truncates and might panic the watcher. We rely on action broadcast below).
-    if test -f "$_dotfiles/zellij/config-base.kdl"
+    if test -f "$_dotfiles/zellij/base.kdl"
         mkdir -p "$HOME/.config/zellij"
         cp -r "$_dotfiles/zellij/themes" "$HOME/.config/zellij/" 2>/dev/null
         set -l _zj_cfg "$HOME/.config/zellij/config.kdl"
         set -l _zj_tmp (mktemp)
-        string replace -r -- '^theme .*' "theme \"$zellij_theme\"" <"$_dotfiles/zellij/config-base.kdl" >"$_zj_tmp"
+        string replace -r -- '^theme .*' "theme \"$zellij_theme\"" <"$_dotfiles/zellij/base.kdl" >"$_zj_tmp"
         mv "$_zj_tmp" "$_zj_cfg"
     end
 
