@@ -1,40 +1,30 @@
 function switch_theme --description "Switch system themes between dark and light"
+    argparse force -- $argv; or return
     set theme $argv[1]
 
     if not contains -- "$theme" dark light
-        echo "Usage: switch_theme dark|light"
+        echo "Usage: switch_theme [--force] dark|light"
         return 1
     end
 
-    # Skip if theme is already active AND the live zellij config already reflects it
-    # (guards against persisted-but-broken state where _switch_theme_active is set
-    # but the on-disk configs hold empty values from a previous bad write).
-    if test "$theme" = "$_switch_theme_active"
+    # Fast path for every new shell. The zellij config check catches a recorded
+    # theme whose generated files were lost or overwritten; --force rewrites
+    # them after the sources change.
+    if not set -q _flag_force; and test "$theme" = "$_switch_theme_active"
         set -l _expected_zj_theme gruvbox-dark
         if test "$theme" = light
             set _expected_zj_theme gruvbox-light
         end
-        if not test -f "$HOME/.config/zellij/config.kdl"
-            # Config missing — fall through to (re)create it
-        else if string match -rq "^theme \"$_expected_zj_theme\"" (cat "$HOME/.config/zellij/config.kdl")
+        if test -f "$HOME/.config/zellij/config.kdl"
+            and string match -rq "^theme \"$_expected_zj_theme\"" (cat "$HOME/.config/zellij/config.kdl")
             return 0
         end
-        # else: file exists but theme line doesn't match — fall through to re-apply
     end
 
-    # Use FLAKE_PATH if available, otherwise fallback to hardcoded path to prevent silent failures
     set -l _dotfiles "$FLAKE_PATH/home/configs"
 
-    # Use the global user gitconfig (not the tracked dotfile repo copy)
-    set -l gitconfig "$HOME/.gitconfig"
-
-    # ---------------------------------------------------------------------------
-    # Palette — all color values in one place; branches below are code-only.
-    # IMPORTANT: use set -f (function scope) not set -l (block scope) — block-scoped
-    # vars are erased when the if/else closes and are invisible to the Apply section.
-    # ---------------------------------------------------------------------------
+    # set -f, not set -l: block-scoped variables vanish when the if/else ends.
     if test "$theme" = dark
-        # Gruvbox Material Dark (Hard)
         set -f p_normal ebdbb2
         set -f p_command 89b482
         set -f p_keyword d3869b
@@ -67,16 +57,14 @@ function switch_theme --description "Switch system themes between dark and light
         set -f h_duration d8a657
         set -f bat_theme gruvbox-dark
         set -f delta_feature gruvbox-material-dark
-        set -f delta_dark true
-        set -f lazydocker_theme "$_dotfiles/lazydocker/theme-dark.yml"
+        set -f lazydocker_theme "$_dotfiles/lazydocker/dark.yml"
         set -f zellij_theme gruvbox-dark
-        set -f yazi_theme "$_dotfiles/yazi/theme-dark.toml"
+        set -f yazi_theme "$_dotfiles/yazi/dark.toml"
         set -f btop_theme gruvbox_material_dark
-        set -f pgcli_theme "$_dotfiles/pgcli/theme-dark"
-        set -f tealdeer_theme "$_dotfiles/tealdeer/theme-dark.toml"
-        set -f glamour_style "$_dotfiles/glamour/gruvbox-material-dark.json"
+        set -f pgcli_theme "$_dotfiles/pgcli/dark"
+        set -f tealdeer_theme "$_dotfiles/tealdeer/dark.toml"
+        set -f glamour_style "$HOME/.config/glamour/dark.json"
     else
-        # Gruvbox Material Light (Hard)
         set -f p_normal 3c3836
         set -f p_command 4c7a5d
         set -f p_keyword 945e80
@@ -109,43 +97,30 @@ function switch_theme --description "Switch system themes between dark and light
         set -f h_duration b47109
         set -f bat_theme gruvbox-light
         set -f delta_feature gruvbox-material-light
-        set -f delta_dark false
-        set -f lazydocker_theme "$_dotfiles/lazydocker/theme-light.yml"
+        set -f lazydocker_theme "$_dotfiles/lazydocker/light.yml"
         set -f zellij_theme gruvbox-light
-        set -f yazi_theme "$_dotfiles/yazi/theme-light.toml"
+        set -f yazi_theme "$_dotfiles/yazi/light.toml"
         set -f btop_theme gruvbox_light
-        set -f pgcli_theme "$_dotfiles/pgcli/theme-light"
-        set -f tealdeer_theme "$_dotfiles/tealdeer/theme-light.toml"
-        set -f glamour_style "$_dotfiles/glamour/gruvbox-material-light.json"
+        set -f pgcli_theme "$_dotfiles/pgcli/light"
+        set -f tealdeer_theme "$_dotfiles/tealdeer/light.toml"
+        set -f glamour_style "$HOME/.config/glamour/light.json"
     end
 
-    # ---------------------------------------------------------------------------
-    # Apply — single code path for both themes
-    # ---------------------------------------------------------------------------
-
-    # Helper to set universal variable and erase any shadowing global variable
+    # Universal variables reach already open shells; a global of the same name would shadow them.
     function _set_u
         set -e -g $argv[1] 2>/dev/null
         set -U $argv[1] $argv[2..-1]
     end
 
-    # Helper to set exported universal variable and erase any shadowing global variable
     function _set_ux
         set -e -g $argv[1] 2>/dev/null
         set -Ux $argv[1] $argv[2..-1]
     end
 
-    # bat (-Ux so live-propagates to already-open shells, no restart needed)
     _set_ux BAT_THEME "$bat_theme"
-
-    # Glamour (used by agy / Bubble Tea apps for markdown/diff rendering)
     _set_ux GLAMOUR_STYLE "$glamour_style"
+    _set_ux DELTA_FEATURES "$delta_feature"
 
-    # Git Delta
-    git config --file "$gitconfig" delta.features "$delta_feature"
-    git config --file "$gitconfig" delta.dark "$delta_dark"
-
-    # Fish syntax highlighting
     _set_u fish_color_normal $p_normal
     _set_u fish_color_command $p_command
     _set_u fish_color_keyword $p_keyword
@@ -174,7 +149,6 @@ function switch_theme --description "Switch system themes between dark and light
     _set_u fish_pager_color_description $p_pager_desc --style=italic
     _set_u fish_pager_color_selected_background --background=$p_pager_sel_bg
 
-    # FZF and Hydro prompt colors
     _set_ux FZF_DEFAULT_OPTS "$fzf_opts"
     _set_u hydro_color_pwd $h_pwd
     _set_u hydro_color_git $h_git
@@ -182,60 +156,45 @@ function switch_theme --description "Switch system themes between dark and light
     _set_u hydro_color_prompt $h_prompt
     _set_u hydro_color_duration $h_duration
 
-    # Lazydocker theme
-    if test -f "$_dotfiles/lazydocker/config-base.yml"
-        set -l lazydocker_dir "$HOME/Library/Application Support/lazydocker"
-        test (uname) = Linux; and set lazydocker_dir "$HOME/.config/lazydocker"
-        mkdir -p "$lazydocker_dir"
-        cat "$_dotfiles/lazydocker/config-base.yml" "$lazydocker_theme" >"$lazydocker_dir/config.yml"
-    end
+    set -l lazydocker_dir "$HOME/Library/Application Support/lazydocker"
+    test (uname) = Linux; and set lazydocker_dir "$HOME/.config/lazydocker"
+    mkdir -p "$lazydocker_dir"
+    cp "$lazydocker_theme" "$lazydocker_dir/config.yml"
 
-    # Yazi theme
     if test -f "$yazi_theme"
         mkdir -p "$HOME/.config/yazi"
         cp "$yazi_theme" "$HOME/.config/yazi/theme.toml"
-        if test -f "$_dotfiles/yazi/keymap.toml"
-            cp "$_dotfiles/yazi/keymap.toml" "$HOME/.config/yazi/" 2>/dev/null
-        end
     end
 
-    # Btop theme
-    mkdir -p "$HOME/.config/btop/themes"
-    set -l btop_themes "$_dotfiles/btop/themes/"*.theme
-    if set -q btop_themes[1]
-        cp $btop_themes "$HOME/.config/btop/themes/" 2>/dev/null
-    end
-    if test -f "$_dotfiles/btop/btop-base.conf"
+    mkdir -p "$HOME/.config/btop"
+    if test -f "$_dotfiles/btop/base.conf"
         set -l _btop_tmp (mktemp)
-        if grep -q "^color_theme =" "$_dotfiles/btop/btop-base.conf"
-            string replace -r -- '^color_theme = .*' "color_theme = \"$btop_theme\"" <"$_dotfiles/btop/btop-base.conf" >"$_btop_tmp"
+        if grep -q "^color_theme =" "$_dotfiles/btop/base.conf"
+            string replace -r -- '^color_theme = .*' "color_theme = \"$btop_theme\"" <"$_dotfiles/btop/base.conf" >"$_btop_tmp"
         else
-            cat "$_dotfiles/btop/btop-base.conf" >"$_btop_tmp"
+            cat "$_dotfiles/btop/base.conf" >"$_btop_tmp"
             echo "color_theme = \"$btop_theme\"" >>"$_btop_tmp"
         end
         mv "$_btop_tmp" "$HOME/.config/btop/btop.conf"
     end
 
-    # pgcli theme
-    if test -f "$_dotfiles/pgcli/config-base"
+    if test -f "$_dotfiles/pgcli/base"
         mkdir -p "$HOME/.config/pgcli"
-        cat "$_dotfiles/pgcli/config-base" "$pgcli_theme" >"$HOME/.config/pgcli/config"
+        cat "$_dotfiles/pgcli/base" "$pgcli_theme" >"$HOME/.config/pgcli/config"
     end
 
-    # tealdeer theme
-    if test -f "$_dotfiles/tealdeer/config-base.toml"
+    if test -f "$_dotfiles/tealdeer/base.toml"
         mkdir -p "$HOME/.config/tealdeer"
-        cat "$_dotfiles/tealdeer/config-base.toml" "$tealdeer_theme" >"$HOME/.config/tealdeer/config.toml"
+        cat "$_dotfiles/tealdeer/base.toml" "$tealdeer_theme" >"$HOME/.config/tealdeer/config.toml"
     end
 
-    # Zellij theme (live hot-swap — Zellij reloads config.kdl automatically on macOS,
-    # but on Linux cat > truncates and might panic the watcher. We rely on action broadcast below).
-    if test -f "$_dotfiles/zellij/config-base.kdl"
+    # Replace config.kdl atomically: truncating it in place can crash zellij's file watcher.
+    # Running sessions switch through the set-*-theme action below.
+    if test -f "$_dotfiles/zellij/base.kdl"
         mkdir -p "$HOME/.config/zellij"
-        cp -r "$_dotfiles/zellij/themes" "$HOME/.config/zellij/" 2>/dev/null
         set -l _zj_cfg "$HOME/.config/zellij/config.kdl"
         set -l _zj_tmp (mktemp)
-        string replace -r -- '^theme .*' "theme \"$zellij_theme\"" <"$_dotfiles/zellij/config-base.kdl" >"$_zj_tmp"
+        string replace -r -- '^theme .*' "theme \"$zellij_theme\"" <"$_dotfiles/zellij/base.kdl" >"$_zj_tmp"
         mv "$_zj_tmp" "$_zj_cfg"
     end
 

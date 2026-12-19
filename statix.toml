@@ -1,2 +1,2 @@
-# disabled because NixOS/home-manager modules conventionally set the same top-level key multiple times
+# Modules conventionally set the same top-level key in several places.
 disabled = ["repeated_keys"]

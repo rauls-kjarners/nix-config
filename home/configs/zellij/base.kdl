@@ -1,42 +1,28 @@
-// =============================================================================
-// Zellij config
-// Ergonomic movement: j=left  k=down  l=up  ;=right  (same as Neovim setup)
-// Everything else uses Zellij defaults.
-// =============================================================================
+// Movement keys match the Neovim setup: j=left k=down l=up ;=right.
 
-// switch_theme fish function updates the `theme` line below for live hot-swap.
-// theme_dark/theme_light are used by zellij's set-dark-theme/set-light-theme actions.
+// switch_theme rewrites this line; set-dark-theme/set-light-theme use theme_dark/theme_light.
 theme "gruvbox-dark"
 
 theme_dark "gruvbox-dark"
 theme_light "gruvbox-light"
 
-// UI
 default_layout "compact"
 pane_frames true
 copy_on_select true
 scroll_buffer_size 10000
 
-// Session persistence: restore on next attach
 session_serialization true
 
-// ====================
-// Keybinds
-// ====================
-// Only overriding directional movement (j/k/l/; instead of h/j/k/l).
-// All other Zellij defaults (Ctrl+p for Pane mode, Ctrl+t for Tab mode, etc.) are kept.
 keybinds {
     shared_except "locked" {
-        // Unbind Zellij's default Alt+Arrow pane movement so Neovim can use them
+        // Neovim uses Alt+Arrow.
         unbind "Alt Left" "Alt Down" "Alt Up" "Alt Right"
 
-        // Remap to j=left  k=down  l=up  ;=right
         bind "Alt j" { MoveFocusOrTab "Left"; }
         bind "Alt k" { MoveFocus "Down"; }
         bind "Alt l" { MoveFocus "Up"; }
         bind "Alt ;" { MoveFocusOrTab "Right"; }
 
-        // Jump to tabs with Alt + number
         bind "Alt 1" { GoToTab 1; }
         bind "Alt 2" { GoToTab 2; }
         bind "Alt 3" { GoToTab 3; }
