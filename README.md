@@ -80,12 +80,7 @@ Windows apps cannot read `~/.config` inside WSL. `just symlink-windows` creates 
 
 Tridactyl:
 
-1. Run `:installnative` in Firefox, then run the downloaded script on Windows:
-
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File "$env:TEMP\tridactyl_installnative.ps1" -Tag 1.24.6
-   ```
-
+1. Run `:installnative` in Firefox, then run the PowerShell command it prints on Windows.
 2. Run `just symlink-windows`.
 3. Tridactyl on Windows cannot load themes through the symlink. Paste the command from `~/.config/tridactyl/system-theme.md`, which Nix generates from `system.css`.
 

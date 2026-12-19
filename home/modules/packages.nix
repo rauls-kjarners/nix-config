@@ -54,7 +54,7 @@ let
     pkgs.lazydocker
     pkgs.lazysql
     pkgs.pgcli
-    pkgs.postgresql_18
+    pkgs.postgresql
     pkgs.redis
     pkgs.sops
     pkgs.sqlite
