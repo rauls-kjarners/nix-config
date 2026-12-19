@@ -36,8 +36,6 @@
   };
 
   users.users.${user.name} = {
-    isNormalUser = true;
-    extraGroups = [ "wheel" ];
     shell = pkgs.fish;
     autoSubUidGidRange = true;
   };

@@ -15,7 +15,6 @@
 
   nixpkgs.hostPlatform = "aarch64-darwin";
 
-  nix.enable = true;
   # Not auto-optimise-store: it corrupts the store on macOS (NixOS/nix#7273).
   nix.optimise.automatic = true;
   nix.gc = {
@@ -28,7 +27,6 @@
     options = "--delete-older-than 14d";
   };
 
-  programs.zsh.enable = true;
   programs.fish.enable = true;
   # nix-darwin, unlike NixOS, does not register the shell in /etc/shells.
   environment.shells = [ pkgs.fish ];
@@ -55,16 +53,11 @@
   nix-homebrew = {
     enable = true;
     user = user.name;
-    mutableTaps = true;
   };
 
   homebrew = {
     enable = true;
-    onActivation = {
-      cleanup = "zap";
-      autoUpdate = false;
-      upgrade = false;
-    };
+    onActivation.cleanup = "zap";
     taps = [
       "buo/cask-upgrade"
       {

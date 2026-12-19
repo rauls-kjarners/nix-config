@@ -39,7 +39,9 @@ in
           runHook postInstall
         '';
 
-        inherit (prev.mise) meta;
+        meta = prev.mise.meta // {
+          sourceProvenance = [ prev.lib.sourceTypes.binaryNativeCode ];
+        };
       }
     else
       prev.mise;
