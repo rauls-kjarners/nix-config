@@ -17,6 +17,8 @@ in
   # On macOS the Xcode command line tools provide the compiler.
   home.packages = [ pkgs.gcc ];
 
+  home.sessionVariables.DOCKER_HOST = "unix://$XDG_RUNTIME_DIR/podman/podman.sock";
+
   home.file."OneDrive/vaults".source =
     config.lib.file.mkOutOfStoreSymlink "/mnt/c/Users/rauls/OneDrive/vaults";
 
@@ -24,5 +26,5 @@ in
     set editorcmd powershell.exe -NoProfile -WindowStyle Hidden -Command "& '${tridactylUncPath "${user.flakePath}/home/configs/tridactyl/wsl-nvim.bat"}' '%f'"
   '';
 
-  home.stateVersion = "26.11";
+  home.stateVersion = "27.05";
 }

@@ -6,13 +6,36 @@
 }:
 
 {
-  home.packages = [
-    pkgs.atuin
-    pkgs.direnv
-    pkgs.mise
-    pkgs.yazi
-    pkgs.zoxide
+  home.sessionVariables = {
+    EDITOR = "nvim";
+    VISUAL = "nvim";
+    COLORTERM = "truecolor";
+    FLAKE_PATH = user.flakePath;
+  };
+
+  home.sessionPath = [
+    "$HOME/.local/bin"
+    # Claude Code LSP plugins find Mason-installed servers here.
+    "$HOME/.local/share/nvim/mason/bin"
   ];
+
+  # Loads the session variables into bash too (scripts, agent tool shells).
+  programs.bash.enable = true;
+
+  programs.atuin.enable = true;
+  programs.direnv.enable = true;
+  programs.mise.enable = true;
+  programs.yazi = {
+    enable = true;
+    shellWrapperName = "y";
+  };
+  programs.zoxide = {
+    enable = true;
+    options = [
+      "--cmd"
+      "cd"
+    ];
+  };
 
   programs.fish = {
     enable = true;
@@ -51,7 +74,6 @@
     '';
   };
 
-  xdg.configFile."fish/functions".source = mkConfigLink "fish/functions";
-
-  home.sessionVariables.FLAKE_PATH = user.flakePath;
+  xdg.configFile."fish/functions/switch_theme.fish".source =
+    mkConfigLink "fish/functions/switch_theme.fish";
 }

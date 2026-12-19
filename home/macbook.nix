@@ -7,5 +7,5 @@
     set editorcmd /opt/homebrew/bin/wezterm start --always-new-process -- ${pkgs.fish}/bin/fish -lc 'nvim "%f"; open -a Firefox'
   '';
 
-  home.stateVersion = "26.11";
+  home.stateVersion = "27.05";
 }

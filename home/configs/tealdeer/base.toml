@@ -1,2 +1,1 @@
-# tealdeer/config-base.toml
-# Base settings for tealdeer (e.g. cache updates). Theme is dynamically appended.
+# switch_theme appends dark.toml or light.toml.
