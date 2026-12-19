@@ -93,7 +93,7 @@ On macOS, run `:installnative` and the `curl` command it prints; Tridactyl reads
 
 ## Containers (WSL)
 
-Rootless podman serves a Docker-compatible socket at `$XDG_RUNTIME_DIR/podman/podman.sock`. `DOCKER_HOST` points there, so `docker`, `lazydocker` and `k9s` work without a Docker daemon.
+Rootless podman serves a Docker-compatible socket at `$XDG_RUNTIME_DIR/podman/podman.sock`. `DOCKER_HOST` points there, so `docker`, `docker-compose` and `lazydocker` work without a Docker daemon.
 
 ## Browser extensions
 

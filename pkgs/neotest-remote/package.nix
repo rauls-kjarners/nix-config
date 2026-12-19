@@ -6,7 +6,7 @@
 
 writeShellApplication {
   name = "neotest-remote";
-  # docker-compose comes from the host: podman on WSL, OrbStack on macOS.
+  # docker-compose comes from the host profile: Nix on WSL, OrbStack on macOS.
   runtimeInputs = [
     coreutils
     gnused

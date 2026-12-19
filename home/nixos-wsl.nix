@@ -14,8 +14,11 @@ in
 {
   imports = [ ./common.nix ];
 
-  # On macOS the Xcode command line tools provide the compiler.
-  home.packages = [ pkgs.gcc ];
+  # On macOS the Xcode command line tools provide the compiler and OrbStack provides compose.
+  home.packages = [
+    pkgs.docker-compose
+    pkgs.gcc
+  ];
 
   home.sessionVariables.DOCKER_HOST = "unix://$XDG_RUNTIME_DIR/podman/podman.sock";
 
