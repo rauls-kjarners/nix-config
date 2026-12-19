@@ -31,13 +31,16 @@
   programs.zsh.enable = true;
   programs.fish.enable = true;
 
+  # nix-darwin sets the login shell only for users it knows; 501 is the first macOS account.
+  users.knownUsers = [ user.name ];
   users.users.${user.name} = {
     inherit (user) name home;
+    uid = 501;
     shell = pkgs.fish;
   };
 
   system.primaryUser = user.name;
-  system.stateVersion = 6;
+  system.stateVersion = 7;
 
   system.defaults.NSGlobalDomain = {
     # Match the Windows maximums: 33 ms repeat, 250 ms delay.
@@ -56,7 +59,7 @@
   homebrew = {
     enable = true;
     onActivation = {
-      cleanup = "none";
+      cleanup = "zap";
       autoUpdate = false;
       upgrade = false;
     };

@@ -1,5 +1,3 @@
-{ user, ... }:
-
 {
   # Flakes only; nixpkgs on NIX_PATH and in the registry comes from the flake input.
   nix.channel.enable = false;
@@ -8,10 +6,6 @@
     experimental-features = [
       "nix-command"
       "flakes"
-    ];
-    trusted-users = [
-      "root"
-      user.name
     ];
     substituters = [
       "https://cache.nixos.org"

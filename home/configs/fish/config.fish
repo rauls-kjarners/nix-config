@@ -1,11 +1,7 @@
 # Sourced from programs.fish.interactiveShellInit; environment lives in home.sessionVariables.
 
-# Fallback until switch_theme sets the universal BAT_THEME.
-if test "$_switch_theme_active" = light
-    set -gx BAT_THEME gruvbox-light
-else
-    set -gx BAT_THEME gruvbox-dark
-end
+# Inherited copies of switch_theme's universal variables become globals and would shadow later switches.
+set -e -g BAT_THEME DELTA_FEATURES FZF_DEFAULT_OPTS GLAMOUR_STYLE
 
 # New shells match the OS appearance; dark-notify (macOS) switches already open shells.
 set -l _desired_theme light

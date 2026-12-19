@@ -1,5 +1,4 @@
 [mgr]
-# NOTE: can be combined with tmTheme (sublime colorshceme file) for preview code highlight
 # syntect_theme = "path/to/tmTheme"
 
 cwd = { fg = "#ebdbb2", italic = true }

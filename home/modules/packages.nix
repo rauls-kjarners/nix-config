@@ -2,12 +2,10 @@
 
 {
   home.packages = [
-    # Editors and multiplexers
     pkgs.neovim
     pkgs.zellij
     pkgs.herdr
 
-    # CLI utilities
     pkgs._7zz
     pkgs.bat
     pkgs.btop
@@ -31,7 +29,6 @@
     pkgs.shellcheck
     pkgs.tealdeer
 
-    # Data processors
     pkgs.htmlq
     pkgs.jq
     pkgs.yq-go
@@ -48,7 +45,6 @@
     pkgs.unzip
     pkgs.wget
 
-    # Containers, Kubernetes, databases and cloud
     pkgs.ansible
     pkgs.ansible-lint
     pkgs.awscli2
@@ -63,7 +59,6 @@
     pkgs.sops
     pkgs.sqlite
 
-    # Global toolchains and language servers
     pkgs.bun
     pkgs.cargo
     pkgs.go
