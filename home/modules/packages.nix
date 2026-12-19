@@ -1,11 +1,12 @@
 { pkgs, user, ... }:
 
-{
-  home.packages = [
+let
+  editors = [
     pkgs.neovim
     pkgs.zellij
     pkgs.herdr
-
+  ];
+  cliTools = [
     pkgs._7zz
     pkgs.bat
     pkgs.btop
@@ -27,12 +28,13 @@
     pkgs.pre-commit
     pkgs.ripgrep
     pkgs.tealdeer
-
+  ];
+  dataTools = [
     pkgs.htmlq
     pkgs.jq
     pkgs.yq-go
-
-    # Neovim and LSP dependencies
+  ];
+  neovimDeps = [
     pkgs.curl
     pkgs.gzip
     pkgs.luarocks
@@ -41,7 +43,8 @@
     pkgs.statix
     pkgs.unzip
     pkgs.wget
-
+  ];
+  infraTools = [
     pkgs.ansible
     pkgs.ansible-lint
     pkgs.awscli2
@@ -55,7 +58,8 @@
     pkgs.redis
     pkgs.sops
     pkgs.sqlite
-
+  ];
+  toolchains = [
     pkgs.bun
     pkgs.cargo
     pkgs.go
@@ -63,6 +67,9 @@
     pkgs.phpactor
     pkgs.uv
   ];
+in
+{
+  home.packages = editors ++ cliTools ++ dataTools ++ neovimDeps ++ infraTools ++ toolchains;
 
   programs.nh = {
     enable = true;
