@@ -4,7 +4,7 @@ set -euo pipefail
 cmd=$(jq -r '.tool_input.command // empty')
 
 if [[ "$cmd" == *"git commit"* || "$cmd" == *"git push"* ]]; then
-  jq -n --arg cmd "$cmd" '{
+    jq -n --arg cmd "$cmd" '{
     hookSpecificOutput: {
       hookEventName: "PreToolUse",
       permissionDecision: "ask",

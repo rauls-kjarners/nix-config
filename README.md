@@ -40,12 +40,11 @@ just update
 
 To provide a seamless, `topgrade`-like experience while adhering to strict Nix developer standards, this repository uses a unified `justfile`:
 
-- **`just update`**: The daily driver. Automatically runs `nix flake update`, rebuilds the NixOS/Darwin system, and finishes with `mise up` to ensure rapidly-iterating AI tools are updated simultaneously.
+- **`just update`**: The daily driver. Automatically runs `nix flake update`, then rebuilds the NixOS/Darwin system.
 - **`just setup-nvim`**: Bootstraps the editor environment by cloning the decoupled `nvim-config` repository into `~/Projects` and symlinking it to `~/.config/nvim`.
 - **`just fmt`**: Format all Nix files with `nixfmt` (RFC-166 style).
 - **`just check`**: Run `nix flake check` — exercises nixfmt, statix, deadnix, and shellcheck via the pre-commit check output.
 - **`just clean-nvim`**: Wipes Neovim data and cache directories (`~/.local/share/nvim`, etc.) to quickly fix state corruption, while leaving the config symlink intact.
-- **`just bootstrap-ai`**: A one-time command that runs `mise install`, natively loads OMP plugins (`pyright`, `intelephense`), and injects custom AI skills.
 - **`just symlink-windows`**: A purely automated Windows bootstrapping command. From WSL, it triggers a native Windows UAC Administrator prompt on the desktop to automatically generate UNC symlinks for WezTerm and Tridactyl (Firefox).
 - **`just install-fonts-windows`**: Automatically reaches into the Windows host, fetches the latest JetBrains Mono Nerd Font from GitHub, and natively installs it into the Windows Registry.
 

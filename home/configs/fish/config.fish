@@ -1,6 +1,6 @@
 # Add ~/.local/bin to PATH for external tools (php-lsp, etc)
 fish_add_path -gP ~/.local/bin
-# Add Neovim/Mason LSPs to PATH so 'omp' can auto-detect them natively
+# Add Neovim/Mason LSPs to PATH so Claude Code LSP plugins can find them
 fish_add_path -gP ~/.local/share/nvim/mason/bin
 
 if type -q mise

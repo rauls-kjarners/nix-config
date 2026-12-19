@@ -87,18 +87,20 @@ in
     phpactor
     gopls
     nil
-
-    # AI Tools
-    (writeShellScriptBin "agy" ''
-      if [ ! -f ~/.local/bin/agy ]; then
-        echo "Installing agy..."
-        curl -fsSL https://antigravity.google/cli/install.sh | bash -s -- --dir ~/.local/bin
-      fi
-      exec ~/.local/bin/agy "$@"
-    '')
+    typescript-language-server
   ];
 
   programs.home-manager.enable = true;
+
+  # AI agents (configs are symlinked below so in-app edits land in this repo)
+  programs.claude-code = {
+    enable = true;
+    mcpServers.playwright = {
+      command = "${pkgs.playwright-mcp}/bin/playwright-mcp";
+      args = [ "--headless" ];
+    };
+  };
+  programs.antigravity-cli.enable = true;
   programs.man.generateCaches = false;
 
   # Native Git Configuration
@@ -125,6 +127,7 @@ in
       ".Trashes"
       "ehthumbs.db"
       "Thumbs.db"
+      "**/.claude/settings.local.json"
     ];
   };
 
@@ -260,7 +263,6 @@ in
     "wezterm".source = config.lib.file.mkOutOfStoreSymlink "${flakePath}/home/configs/wezterm";
     "phpactor".source = ./configs/phpactor;
     "glamour".source = ./configs/glamour;
-    "mise".source = ./configs/mise;
     "herdr/config.toml".source =
       config.lib.file.mkOutOfStoreSymlink "${flakePath}/home/configs/herdr/config.toml";
   };
@@ -282,16 +284,15 @@ in
       config.lib.file.mkOutOfStoreSymlink "${flakePath}/home/configs/k9s/skins/gruvbox-material-dark.yaml";
 
     # Custom AI Agents & Global Rules
-    ".omp/agent/RULES.md".source =
-      config.lib.file.mkOutOfStoreSymlink "${flakePath}/home/configs/omp/RULES.md";
-    ".omp/agent/extensions/git-rule.ts".source =
-      config.lib.file.mkOutOfStoreSymlink "${flakePath}/home/configs/omp/hooks/pre/git-rule.ts";
     ".claude/CLAUDE.md".source =
       config.lib.file.mkOutOfStoreSymlink "${flakePath}/home/configs/claude/CLAUDE.md";
     ".claude/settings.json".source =
       config.lib.file.mkOutOfStoreSymlink "${flakePath}/home/configs/claude/settings.json";
-    ".claude/hooks".source =
-      config.lib.file.mkOutOfStoreSymlink "${flakePath}/home/configs/claude/hooks";
+    ".claude/statusline.sh".source =
+      config.lib.file.mkOutOfStoreSymlink "${flakePath}/home/configs/claude/statusline.sh";
+    # Link the file, not the dir: herdr installs its own hook into ~/.claude/hooks
+    ".claude/hooks/git-rule.sh".source =
+      config.lib.file.mkOutOfStoreSymlink "${flakePath}/home/configs/claude/hooks/git-rule.sh";
     ".gemini/config/AGENTS.md".source =
       config.lib.file.mkOutOfStoreSymlink "${flakePath}/home/configs/antigravity/AGENTS.md";
   };
