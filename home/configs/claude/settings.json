@@ -57,7 +57,6 @@
   },
   "outputStyle": "Concise",
   "effortLevel": "medium",
-  "advisorModel": "opus",
   "tui": "fullscreen",
   "theme": "auto",
   "editorMode": "vim",
