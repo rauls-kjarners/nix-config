@@ -1,7 +1,6 @@
 [mgr]
-# syntect_theme = "path/to/tmTheme"
 
-cwd = { fg = "#ebdbb2", italic = true }
+cwd = { fg = "#45707a", italic = true }
 
 # Hovered
 hovered = { bg = "#f2e5bc" }

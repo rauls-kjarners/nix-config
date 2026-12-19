@@ -1,5 +1,4 @@
 [mgr]
-# syntect_theme = "path/to/tmTheme"
 
 cwd = { fg = "#ebdbb2", italic = true }
 

@@ -30,6 +30,8 @@
 
   programs.zsh.enable = true;
   programs.fish.enable = true;
+  # nix-darwin, unlike NixOS, does not register the shell in /etc/shells.
+  environment.shells = [ pkgs.fish ];
 
   # nix-darwin sets the login shell only for users it knows; 501 is the first macOS account.
   users.knownUsers = [ user.name ];
