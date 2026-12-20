@@ -4,21 +4,16 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # Catches dotfiles renames that break the links here, even without nix-config changes.
+  schedule:
+    - cron: "0 5 * * 1"
 
 permissions:
   contents: read
 
 jobs:
   build:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: ubuntu-latest
-            attr: .#nixosConfigurations.nixos-wsl.config.system.build.toplevel
-          - os: macos-latest
-            attr: .#darwinConfigurations.macbook.system
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -33,4 +28,11 @@ jobs:
           name: rauls-kjarners
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
       - run: nix flake check --print-build-logs
-      - run: nix build --print-build-logs "${{ matrix.attr }}"
+      - run: nix build --print-build-logs .#nixosConfigurations.nixos-wsl.config.system.build.toplevel
+      # The links target user.projects from flake.nix.
+      - name: Clone the repositories Home Manager links into
+        run: |
+          sudo install -d -o "$USER" /home/nixos/Projects
+          git clone --depth 1 https://github.com/rauls-kjarners/dotfiles.git /home/nixos/Projects/dotfiles
+          git clone --depth 1 https://github.com/rauls-kjarners/nvim-config.git /home/nixos/Projects/nvim-config
+      - run: nix shell --inputs-from . nixpkgs#just --command just check-links

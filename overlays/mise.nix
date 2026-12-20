@@ -3,28 +3,17 @@
 _final: prev:
 let
   version = "2026.12.6";
-  sources = {
-    x86_64-linux = {
-      artifact = "linux-x64-musl";
-      hash = "sha256-Y/EbOXNBFh2jV4kN90Rgbq5HNPit+pJT/+/GwQZZBCQ=";
-    };
-    aarch64-darwin = {
-      artifact = "macos-arm64";
-      hash = "sha256-bSJ7sQWhawHUpgs8kcKp5leHZX2++zDFVptmVI0GTlE=";
-    };
-  };
-  platform = sources.${prev.stdenv.hostPlatform.system} or null;
 in
 {
   mise =
-    if platform != null && prev.lib.versionOlder prev.mise.version version then
+    if prev.lib.versionOlder prev.mise.version version then
       prev.stdenvNoCC.mkDerivation {
         pname = "mise";
         inherit version;
 
         src = prev.fetchurl {
-          url = "https://github.com/jdx/mise/releases/download/v${version}/mise-v${version}-${platform.artifact}.tar.gz";
-          inherit (platform) hash;
+          url = "https://github.com/jdx/mise/releases/download/v${version}/mise-v${version}-linux-x64-musl.tar.gz";
+          hash = "sha256-Y/EbOXNBFh2jV4kN90Rgbq5HNPit+pJT/+/GwQZZBCQ=";
         };
 
         dontConfigure = true;
@@ -47,7 +36,7 @@ in
             mainProgram
             ;
           changelog = "https://github.com/jdx/mise/releases/tag/v${version}";
-          platforms = builtins.attrNames sources;
+          platforms = [ "x86_64-linux" ];
           sourceProvenance = [ prev.lib.sourceTypes.binaryNativeCode ];
         };
       }

@@ -1,16 +1,11 @@
-{
-  mkConfigLink,
-  pkgs,
-  user,
-  ...
-}:
+{ pkgs, user, ... }:
 
 {
   home.sessionVariables = {
     EDITOR = "nvim";
     VISUAL = "nvim";
     COLORTERM = "truecolor";
-    FLAKE_PATH = user.flakePath;
+    DOCKER_HOST = "unix://$XDG_RUNTIME_DIR/podman/podman.sock";
   };
 
   home.sessionPath = [
@@ -70,10 +65,7 @@
       }
     ];
     interactiveShellInit = ''
-      source ${../configs/fish/config.fish}
+      source ${./shell-init.fish}
     '';
   };
-
-  xdg.configFile."fish/functions/switch_theme.fish".source =
-    mkConfigLink "fish/functions/switch_theme.fish";
 }

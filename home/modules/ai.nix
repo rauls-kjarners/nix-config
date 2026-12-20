@@ -10,13 +10,13 @@
   };
   programs.antigravity-cli.enable = true;
 
-  # Out-of-store links, so edits made inside the agents land in this repo.
+  # Out-of-store links, so edits made inside the agents land in the dotfiles repo.
   home.file = {
-    ".claude/CLAUDE.md".source = mkConfigLink "claude/CLAUDE.md";
-    ".claude/settings.json".source = mkConfigLink "claude/settings.json";
-    ".claude/statusline.sh".source = mkConfigLink "claude/statusline.sh";
+    ".claude/CLAUDE.md".source = mkConfigLink "private_dot_claude/CLAUDE.md";
+    ".claude/settings.json".source = mkConfigLink "private_dot_claude/settings.json";
+    ".claude/statusline.sh".source = mkConfigLink "private_dot_claude/statusline.sh";
     # Link the file, not the directory: herdr installs its own hook into ~/.claude/hooks.
-    ".claude/hooks/git-rule.sh".source = mkConfigLink "claude/hooks/git-rule.sh";
-    ".gemini/config/AGENTS.md".source = mkConfigLink "antigravity/AGENTS.md";
+    ".claude/hooks/git-rule.sh".source = mkConfigLink "private_dot_claude/hooks/git-rule.sh";
+    ".gemini/config/AGENTS.md".source = mkConfigLink "dot_gemini/config/AGENTS.md";
   };
 }

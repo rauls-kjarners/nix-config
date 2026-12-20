@@ -8,5 +8,5 @@ charset = utf-8
 indent_style = space
 indent_size = 2
 
-[{*.lua,*.fish,*.ps1,justfile}]
+[{*.fish,*.ps1,justfile}]
 indent_size = 4

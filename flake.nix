@@ -1,5 +1,5 @@
 {
-  description = "Cross-platform Nix configuration for NixOS-WSL and macOS";
+  description = "NixOS-WSL configuration";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -9,17 +9,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nix-darwin = {
-      url = "github:nix-darwin/nix-darwin";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     nixos-wsl = {
       url = "github:nix-community/NixOS-WSL";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    nix-homebrew.url = "github:zhaofengli/nix-homebrew";
 
     git-hooks = {
       url = "github:cachix/git-hooks.nix";
@@ -36,70 +29,46 @@
     {
       self,
       nixpkgs,
-      nix-darwin,
       git-hooks,
       treefmt-nix,
       ...
     }@inputs:
     let
-      forAllSystems = nixpkgs.lib.genAttrs [
-        "x86_64-linux"
-        "aarch64-darwin"
-      ];
-      treefmtFor = system: treefmt-nix.lib.evalModule nixpkgs.legacyPackages.${system} ./treefmt.nix;
+      system = "x86_64-linux";
+      pkgs = nixpkgs.legacyPackages.${system};
+      treefmt = treefmt-nix.lib.evalModule pkgs ./treefmt.nix;
 
-      mkUser =
-        { name, home }:
-        {
-          inherit name home;
-          fullName = "Rauls Kjarners";
-          email = "rauls.kjarners@gmail.com";
-          flakePath = "${home}/Projects/nix-config";
-        };
+      user = rec {
+        name = "nixos";
+        home = "/home/${name}";
+        # This repository, dotfiles and nvim-config are cloned side by side here.
+        projects = "${home}/Projects";
+        flakePath = "${projects}/nix-config";
+      };
     in
     {
       nixosConfigurations.nixos-wsl = nixpkgs.lib.nixosSystem {
-        specialArgs = {
-          inherit inputs;
-          user = mkUser {
-            name = "nixos";
-            home = "/home/nixos";
-          };
-        };
-        modules = [ ./hosts/nixos-wsl ];
+        specialArgs = { inherit inputs user; };
+        modules = [ ./configuration.nix ];
       };
 
-      darwinConfigurations.macbook = nix-darwin.lib.darwinSystem {
-        specialArgs = {
-          inherit inputs;
-          user = mkUser {
-            name = "rauls.kjarners";
-            home = "/Users/rauls.kjarners";
+      formatter.${system} = treefmt.config.build.wrapper;
+
+      checks.${system}.pre-commit = git-hooks.lib.${system}.run {
+        src = ./.;
+        hooks = {
+          treefmt = {
+            enable = true;
+            package = treefmt.config.build.wrapper;
           };
+          editorconfig-checker.enable = true;
+          statix.enable = true;
         };
-        modules = [ ./hosts/macbook ];
       };
 
-      formatter = forAllSystems (system: (treefmtFor system).config.build.wrapper);
-
-      checks = forAllSystems (system: {
-        pre-commit = git-hooks.lib.${system}.run {
-          src = ./.;
-          hooks = {
-            treefmt = {
-              enable = true;
-              package = (treefmtFor system).config.build.wrapper;
-            };
-            statix.enable = true;
-          };
-        };
-      });
-
-      devShells = forAllSystems (system: {
-        default = nixpkgs.legacyPackages.${system}.mkShell {
-          inherit (self.checks.${system}.pre-commit) shellHook;
-          packages = self.checks.${system}.pre-commit.enabledPackages;
-        };
-      });
+      devShells.${system}.default = pkgs.mkShell {
+        inherit (self.checks.${system}.pre-commit) shellHook;
+        packages = self.checks.${system}.pre-commit.enabledPackages;
+      };
     };
 }
