@@ -18,6 +18,7 @@
     "lazygit/config.yml".source = mkConfigLink "private_dot_config/lazygit/config.yml";
     "nvim".source = config.lib.file.mkOutOfStoreSymlink "${user.projects}/nvim-config";
     "phpactor".source = mkConfigLink "private_dot_config/phpactor";
+    "uv/uv.toml".source = mkConfigLink "private_dot_config/uv/uv.toml";
     "yazi/keymap.toml".source = mkConfigLink "private_dot_config/yazi/keymap.toml";
   };
 
@@ -27,6 +28,7 @@
   home.file = {
     # The Neovim config calls this fixed path.
     ".local/bin/neotest-remote".source = mkConfigLink "private_dot_local/bin/neotest-remote";
+    ".bunfig.toml".source = mkConfigLink "dot_bunfig.toml";
     ".markdownlint-cli2.yaml".source = mkConfigLink "dot_markdownlint-cli2.yaml";
   };
 }
