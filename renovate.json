@@ -3,6 +3,7 @@
   "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
   "automerge": true,
   "automergeType": "branch",
+  "minimumReleaseAge": "3 days",
   "schedule": ["before 6am on monday"],
   "nix": {
     "enabled": true
@@ -15,6 +16,10 @@
     {
       "matchManagers": ["nix"],
       "groupName": "flake inputs"
+    },
+    {
+      "matchUpdateTypes": ["major"],
+      "automerge": false
     }
   ]
 }
