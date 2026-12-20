@@ -39,20 +39,20 @@ Theme-dependent configs are not linked. `switch_theme` writes them from the dark
 
 ## Commands
 
-| Command                      | Action                                                                                           |
-| ---------------------------- | ------------------------------------------------------------------------------------------------ |
-| `just switch`                | Build and activate the configuration (`nh`, shows a diff)                                        |
-| `just build`                 | Build only and show the package diff                                                             |
-| `just update`                | Update flake inputs, then switch                                                                 |
-| `just fmt`                   | Format every file (`nix fmt`, treefmt)                                                           |
-| `just check-links`           | Fail if a link points at a missing file in `dotfiles` or `nvim-config`                           |
-| `just check`                 | Run `nix flake check`: treefmt in check mode and statix                                          |
-| `just dev`                   | Enter the dev shell; installs the pre-commit hook                                                |
-| `just gc`                    | Delete generations older than 14 days                                                            |
-| `just setup`                 | Clone `dotfiles` and `nvim-config` next to this repository                                       |
-| `just clean-nvim`            | Delete Neovim data, state and cache                                                              |
-| `just symlink-windows`       | Link WezTerm, Windows Terminal and Tridactyl configs on Windows (UAC prompt), copy `tridactylrc` |
-| `just install-fonts-windows` | Install JetBrains Mono Nerd Font on Windows                                                      |
+| Command                      | Action                                                                                                            |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `just switch`                | Build and activate the configuration (`nh`, shows a diff)                                                         |
+| `just build`                 | Build only and show the package diff                                                                              |
+| `just update`                | Update flake inputs, then switch                                                                                  |
+| `just fmt`                   | Format every file (`nix fmt`, treefmt)                                                                            |
+| `just check-links`           | Fail if a link points at a missing file in `dotfiles` or `nvim-config`                                            |
+| `just check`                 | Run `nix flake check`: treefmt in check mode and statix                                                           |
+| `just dev`                   | Enter the dev shell; installs the pre-commit hook                                                                 |
+| `just gc`                    | Delete generations older than 14 days                                                                             |
+| `just setup`                 | Clone `dotfiles` and `nvim-config` next to this repository                                                        |
+| `just clean-nvim`            | Delete Neovim data, state and cache                                                                               |
+| `just symlink-windows`       | Link WezTerm and Tridactyl configs on Windows (UAC prompt), write `tridactylrc` and the Windows Terminal fragment |
+| `just install-fonts-windows` | Install JetBrains Mono Nerd Font on Windows                                                                       |
 
 ## Language runtimes
 
@@ -67,7 +67,10 @@ Nix provides the global default runtimes (`home/modules/packages.nix`). Neovim's
 
 ## Windows host
 
-Windows apps cannot read `~/.config` inside WSL. `just symlink-windows` creates Windows symlinks for WezTerm (to dotfiles), the Windows Terminal Gruvbox schemes fragment and the Tridactyl native messenger manifest (both to `windows/`). It also writes `%USERPROFILE%\_tridactylrc`: the shared dotfiles rc plus an `editorcmd` that opens Neovim in WSL through `windows/wsl-nvim.bat`.
+Windows apps cannot read `~/.config` inside WSL. `just symlink-windows` creates Windows symlinks for WezTerm (to dotfiles) and the Tridactyl native messenger manifest (to `windows/`). It also writes two files:
+
+- `%USERPROFILE%\_tridactylrc`: the shared dotfiles rc plus an `editorcmd` that opens Neovim in WSL through `windows/wsl-nvim.bat`.
+- `%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\nix-config\gruvbox.json`: `windows/windows-terminal-gruvbox.json` with the NixOS profile GUID from WSL's own fragment. The GUID changes when the distro is reinstalled; run `just symlink-windows` again after a reinstall or after editing the schemes.
 
 Tridactyl:
 

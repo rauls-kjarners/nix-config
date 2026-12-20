@@ -1,7 +1,7 @@
 {
   "profiles": [
     {
-      "updates": "{fb8cd7d3-2002-5815-8e87-ae0b313863e4}",
+      "updates": "<set by just symlink-windows>",
       "colorScheme": {
         "dark": "Gruvbox Dark Hard",
         "light": "Gruvbox Light Hard"
