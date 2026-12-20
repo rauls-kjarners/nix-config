@@ -19,7 +19,10 @@
 
   programs.atuin.enable = true;
   programs.direnv.enable = true;
-  programs.mise.enable = true;
+  programs.mise = {
+    enable = true;
+    globalConfig.settings.minimum_release_age = "3d";
+  };
   programs.yazi = {
     enable = true;
     shellWrapperName = "y";
