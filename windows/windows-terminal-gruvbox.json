@@ -1,0 +1,50 @@
+{
+  "schemes": [
+    {
+      "name": "Gruvbox Dark Hard",
+      "background": "#1D2021",
+      "foreground": "#EBDBB2",
+      "cursorColor": "#EBDBB2",
+      "selectionBackground": "#665C54",
+      "black": "#1D2021",
+      "red": "#CC241D",
+      "green": "#98971A",
+      "yellow": "#D79921",
+      "blue": "#458588",
+      "purple": "#B16286",
+      "cyan": "#689D6A",
+      "white": "#A89984",
+      "brightBlack": "#928374",
+      "brightRed": "#FB4934",
+      "brightGreen": "#B8BB26",
+      "brightYellow": "#FABD2F",
+      "brightBlue": "#83A598",
+      "brightPurple": "#D3869B",
+      "brightCyan": "#8EC07C",
+      "brightWhite": "#EBDBB2"
+    },
+    {
+      "name": "Gruvbox Light Hard",
+      "background": "#F9F5D7",
+      "foreground": "#3C3836",
+      "cursorColor": "#3C3836",
+      "selectionBackground": "#3C3836",
+      "black": "#F9F5D7",
+      "red": "#CC241D",
+      "green": "#98971A",
+      "yellow": "#D79921",
+      "blue": "#458588",
+      "purple": "#B16286",
+      "cyan": "#689D6A",
+      "white": "#7C6F64",
+      "brightBlack": "#928374",
+      "brightRed": "#9D0006",
+      "brightGreen": "#79740E",
+      "brightYellow": "#B57614",
+      "brightBlue": "#076678",
+      "brightPurple": "#8F3F71",
+      "brightCyan": "#427B58",
+      "brightWhite": "#3C3836"
+    }
+  ]
+}
