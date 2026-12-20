@@ -10,7 +10,6 @@ let
     pkgs._7zz
     pkgs.bat
     pkgs.btop
-    pkgs.coreutils
     pkgs.eza
     pkgs.fastfetch
     pkgs.fd
@@ -18,7 +17,6 @@ let
     pkgs.ghostscript
     pkgs.glow
     pkgs.gnumake
-    pkgs.gnused
     pkgs.gum
     pkgs.imagemagick
     pkgs.jira-cli-go
@@ -48,6 +46,7 @@ let
     pkgs.ansible
     pkgs.ansible-lint
     pkgs.awscli2
+    pkgs.docker-compose
     pkgs.k9s
     pkgs.kubectx
     pkgs.kubernetes-helm
@@ -62,6 +61,7 @@ let
   toolchains = [
     pkgs.bun
     pkgs.cargo
+    pkgs.gcc
     pkgs.go
     pkgs.nodejs
     pkgs.phpactor

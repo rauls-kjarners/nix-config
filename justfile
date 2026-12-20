@@ -1,43 +1,24 @@
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
 flake := justfile_directory()
+projects := parent_directory(flake)
 
 # List recipes
 default:
     @just --list
 
-# Build and activate this machine's configuration
-[linux]
+# Build and activate the configuration
 switch:
     nh os switch {{ flake }} -H nixos-wsl
 
-# Build and activate this machine's configuration
-[macos]
-switch:
-    nh darwin switch {{ flake }} -H macbook
-
 # Build without activating and show the package diff
-[linux]
 build:
     nh os build {{ flake }} -H nixos-wsl
 
-# Build without activating and show the package diff
-[macos]
-build:
-    nh darwin build {{ flake }} -H macbook
-
 # Update flake inputs, then switch
-[linux]
 update:
     nix flake update --flake {{ flake }}
     just --justfile {{ justfile() }} switch
-
-# Update flake inputs, switch, then upgrade Homebrew packages
-[macos]
-update:
-    nix flake update --flake {{ flake }}
-    just --justfile {{ justfile() }} switch
-    brew update && brew upgrade && brew cleanup
 
 # Format every file
 fmt:
@@ -47,6 +28,24 @@ fmt:
 check:
     nix flake check {{ flake }}
 
+# Fail if a Home Manager link points at a missing file in dotfiles or nvim-config
+check-links:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    files=$(nix build --no-link --print-out-paths "{{ flake }}#nixosConfigurations.nixos-wsl.config.home-manager.users.nixos.home-files")
+    missing=0
+    while IFS= read -r link; do
+        target=$(readlink -m "$link")
+        case "$target" in
+            /nix/store/* | /mnt/*) continue ;; # store copies; Windows host paths
+        esac
+        if [ ! -e "$target" ]; then
+            echo "missing: ~/${link#"$files"/} -> $target"
+            missing=1
+        fi
+    done < <(find "$files" -type l)
+    exit "$missing"
+
 # Enter the dev shell; installs the pre-commit hook
 dev:
     nix develop {{ flake }}
@@ -55,31 +54,37 @@ dev:
 gc:
     nh clean all --keep-since 14d
 
-# Clone the Neovim configuration that Home Manager links to ~/.config/nvim
-setup-nvim:
+# Clone dotfiles and nvim-config next to this repository; Home Manager links into both
+setup:
     #!/usr/bin/env bash
     set -euo pipefail
-    target="{{ flake }}/../nvim-config"
-    [ -d "$target" ] || git clone https://github.com/rauls-kjarners/nvim-config.git "$target"
+    for repo in dotfiles nvim-config; do
+        target="{{ projects }}/$repo"
+        [ -d "$target" ] || git clone "https://github.com/rauls-kjarners/$repo.git" "$target"
+    done
 
 # Wipe Neovim data, state and cache directories
 clean-nvim:
     rm -rf ~/.local/share/nvim ~/.local/state/nvim ~/.cache/nvim
 
-# Link WezTerm and Tridactyl configs on the Windows host; opens a UAC prompt
-[linux]
+# Link WezTerm and Tridactyl configs on the Windows host (UAC prompt), then copy tridactylrc there
 symlink-windows:
     #!/usr/bin/env bash
     set -euo pipefail
-    configs=$(wslpath -w "{{ flake }}/home/configs")
-    script="& { $(cat "{{ flake }}/scripts/link-windows-configs.ps1") } -Configs '$configs'"
+    dotfiles=$(wslpath -w "{{ projects }}/dotfiles")
+    windows=$(wslpath -w "{{ flake }}/windows")
+    script="& { $(cat "{{ flake }}/windows/link-configs.ps1") } -Dotfiles '$dotfiles' -Windows '$windows'"
     encoded=$(printf '%s' "$script" | iconv -f UTF-8 -t UTF-16LE | base64 -w0)
     powershell.exe -NoProfile -Command "Start-Process powershell -Verb RunAs -ArgumentList '-NoProfile','-EncodedCommand','$encoded'"
     win_home=$(wslpath "$(powershell.exe -NoProfile -Command 'Write-Host -NoNewline $env:USERPROFILE')")
-    install -m644 ~/.config/tridactyl/tridactylrc "$win_home/_tridactylrc"
+    editor=$(wslpath -w "{{ flake }}/windows/wsl-nvim.bat")
+    # tridactylrc needs every backslash doubled. This editorcmd overrides the one in the shared rc.
+    {
+        cat "{{ projects }}/dotfiles/home/private_dot_config/tridactyl/tridactylrc"
+        printf '%s\n' "set editorcmd powershell.exe -NoProfile -WindowStyle Hidden -Command \"& '${editor//\\/\\\\}' '%f'\""
+    } >"$win_home/_tridactylrc"
 
 # Install the latest JetBrains Mono Nerd Font on the Windows host
-[linux]
 install-fonts-windows:
     #!/usr/bin/env bash
     powershell.exe -NoProfile -Command '
