@@ -61,7 +61,7 @@ Nix provides the global default runtimes (`home/modules/packages.nix`). Neovim's
 ## Theme switching
 
 - WezTerm follows the Windows appearance itself.
-- Windows Terminal switches between Gruvbox Dark Hard and Gruvbox Light Hard with the Windows appearance.
+- The NixOS profile in Windows Terminal switches between Gruvbox Dark Hard and Gruvbox Light Hard with the Windows appearance.
 - `switch_theme dark|light` (fish) sets the theme for fish, fzf, bat, delta, glamour, btop, lazydocker, yazi, pgcli, tealdeer and zellij. Running zellij sessions switch live. New shells skip the rewrite when the theme is unchanged; `--force` rewrites anyway after you edit the theme sources, and the `dark` and `light` aliases pass it.
 - Each new shell calls `switch_theme` with the Windows appearance. Already open shells switch with the `dark` and `light` aliases.
 
