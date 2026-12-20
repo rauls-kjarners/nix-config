@@ -29,6 +29,7 @@
     # The Neovim config calls this fixed path.
     ".local/bin/neotest-remote".source = mkConfigLink "private_dot_local/bin/neotest-remote";
     ".bunfig.toml".source = mkConfigLink "dot_bunfig.toml";
+    ".cargo/config.toml".source = mkConfigLink "dot_cargo/config.toml";
     ".markdownlint-cli2.yaml".source = mkConfigLink "dot_markdownlint-cli2.yaml";
   };
 }
