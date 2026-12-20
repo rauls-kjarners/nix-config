@@ -10,12 +10,14 @@
   },
   "lockFileMaintenance": {
     "enabled": true,
+    "minimumReleaseAge": null,
     "schedule": ["before 6am on monday"]
   },
   "packageRules": [
     {
       "matchManagers": ["nix"],
-      "groupName": "flake inputs"
+      "groupName": "flake inputs",
+      "minimumReleaseAge": null
     },
     {
       "matchUpdateTypes": ["major"],
