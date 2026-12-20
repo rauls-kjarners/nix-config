@@ -67,7 +67,7 @@ setup:
 clean-nvim:
     rm -rf ~/.local/share/nvim ~/.local/state/nvim ~/.cache/nvim
 
-# Link WezTerm and Tridactyl configs on the Windows host (UAC prompt), then copy tridactylrc there
+# Link WezTerm and Tridactyl configs on the Windows host (UAC prompt), then write tridactylrc and the Windows Terminal fragment there
 symlink-windows:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -83,6 +83,13 @@ symlink-windows:
         cat "{{ projects }}/dotfiles/home/private_dot_config/tridactyl/tridactylrc"
         printf '%s\n' "set editorcmd powershell.exe -NoProfile -WindowStyle Hidden -Command \"& '${editor//\\/\\\\}' '%f'\""
     } >"$win_home/_tridactylrc"
+    local_app_data=$(wslpath "$(powershell.exe -NoProfile -Command 'Write-Host -NoNewline $env:LOCALAPPDATA')")
+    fragments="$local_app_data/Microsoft/Windows Terminal/Fragments"
+    # WSL derives the profile GUID from the distribution ID, which changes when the distro is reinstalled.
+    profile_guid=$(jq -r --arg distro "$WSL_DISTRO_NAME" '.profiles[] | select(.name == $distro) | .guid' "$fragments"/Microsoft.WSL/*.json)
+    [ -n "$profile_guid" ] || { echo "No Windows Terminal profile for $WSL_DISTRO_NAME" >&2; exit 1; }
+    mkdir -p "$fragments/nix-config"
+    jq --arg guid "$profile_guid" '.profiles[0].updates = $guid' "{{ flake }}/windows/windows-terminal-gruvbox.json" >"$fragments/nix-config/gruvbox.json"
 
 # Install the latest JetBrains Mono Nerd Font on the Windows host
 install-fonts-windows:
