@@ -1,7 +1,7 @@
 name: CI
 on:
   push:
-    branches: [main]
+    branches: [main, renovate/**]
   pull_request:
   workflow_dispatch:
   # Catches dotfiles renames that break the links here, even without nix-config changes.
