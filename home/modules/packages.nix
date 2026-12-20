@@ -10,6 +10,7 @@ let
     pkgs._7zz
     pkgs.bat
     pkgs.btop
+    pkgs.dust
     pkgs.eza
     pkgs.fastfetch
     pkgs.fd
@@ -22,6 +23,7 @@ let
     pkgs.jira-cli-go
     pkgs.just
     pkgs.lazygit
+    pkgs.libqalculate
     pkgs.mermaid-cli
     pkgs.pre-commit
     pkgs.ripgrep
