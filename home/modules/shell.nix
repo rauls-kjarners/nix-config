@@ -6,6 +6,8 @@
     VISUAL = "nvim";
     COLORTERM = "truecolor";
     DOCKER_HOST = "unix://$XDG_RUNTIME_DIR/podman/podman.sock";
+    # Not in ~/.npmrc, which npm login writes tokens to.
+    npm_config_min_release_age = "3";
   };
 
   home.sessionPath = [
@@ -19,7 +21,11 @@
 
   programs.atuin.enable = true;
   programs.direnv.enable = true;
-  programs.mise.enable = true;
+  programs.mise = {
+    enable = true;
+    mutableSettings = true;
+    globalConfig.settings.minimum_release_age = "3d";
+  };
   programs.yazi = {
     enable = true;
     shellWrapperName = "y";

@@ -33,7 +33,7 @@ Then run `just setup` to clone `dotfiles` and `nvim-config` next to this reposit
 
 ### Config files
 
-`mkConfigLink "<path>"` links a file or directory from `~/Projects/dotfiles/home/<path>`, by its chezmoi source name (`private_dot_config/…`). The links are out-of-store, so edits apply at once and show in the dotfiles `git status`. Renaming a linked file in dotfiles breaks its link here; `just check-links` reports it, and CI runs it on pushes to `main`, on pull requests and weekly, against dotfiles `main`.
+`mkConfigLink "<path>"` links a file or directory from `~/Projects/dotfiles/home/<path>`, by its chezmoi source name (`private_dot_config/…`). The links are out-of-store, so edits apply at once and show in the dotfiles `git status`. Renaming a linked file in dotfiles breaks its link here; `just check-links` reports it, and CI runs it on pushes to `main` and Renovate branches, on pull requests and weekly, against dotfiles `main`.
 
 Theme-dependent configs are not linked. `switch_theme` writes them from the dark and light fragments in `~/.local/share/switch_theme`, which links to dotfiles.
 
@@ -56,7 +56,7 @@ Theme-dependent configs are not linked. `switch_theme` writes them from the dark
 
 ## Language runtimes
 
-Nix provides the global default runtimes (`home/modules/packages.nix`). Neovim's Mason installs language servers and linters into `~/.local/share/nvim/mason/bin`, which comes before the Nix profiles on PATH. Projects pin their own versions with mise (`mise.toml`), which takes precedence inside the project.
+Nix provides the global default runtimes (`home/modules/packages.nix`). Neovim's Mason installs language servers and linters into `~/.local/share/nvim/mason/bin`, which comes before the Nix profiles on PATH. Projects pin their own versions with mise (`mise.toml`), which takes precedence inside the project. mise, npm, bun, uv and cargo skip releases younger than 3 days.
 
 ## Theme switching
 
