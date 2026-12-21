@@ -17,6 +17,7 @@
     ".claude/statusline.sh".source = mkConfigLink "private_dot_claude/statusline.sh";
     # Link the file, not the directory: herdr installs its own hook into ~/.claude/hooks.
     ".claude/hooks/git-rule.sh".source = mkConfigLink "private_dot_claude/hooks/git-rule.sh";
+    ".claude/skills/review-loop".source = mkConfigLink "private_dot_claude/skills/review-loop";
     ".gemini/config/AGENTS.md".source = mkConfigLink "dot_gemini/config/AGENTS.md";
   };
 }
