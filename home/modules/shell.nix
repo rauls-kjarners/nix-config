@@ -23,6 +23,7 @@
   programs.direnv.enable = true;
   programs.mise = {
     enable = true;
+    mutableSettings = true;
     globalConfig.settings.minimum_release_age = "3d";
   };
   programs.yazi = {
