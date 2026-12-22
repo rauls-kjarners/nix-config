@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(nix config show)",
+      "Bash(systemctl is-failed home-manager-nixos.service)",
+      "Bash(nix flake check --no-update-lock-file)",
+      "Bash(nix flake check --all-systems --no-build --no-update-lock-file)",
+      "Bash(just check-links)",
+      "Bash(just check)",
+      "Bash(mise settings get *)",
+      "Bash(gh run watch *)",
+      "Bash(just --fmt --check)",
+      "Bash(mise --version)"
+    ]
+  }
+}

@@ -26,7 +26,7 @@ fmt:
 
 # Run all flake checks (formatting, linters)
 check:
-    nix flake check {{ flake }}
+    nix flake check --no-update-lock-file {{ flake }}
 
 # Fail if a Home Manager link points at a missing file in dotfiles or nvim-config
 check-links:
