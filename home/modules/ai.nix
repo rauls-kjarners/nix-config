@@ -3,9 +3,12 @@
 {
   programs.claude-code = {
     enable = true;
-    mcpServers.playwright = {
-      command = "${pkgs.playwright-mcp}/bin/playwright-mcp";
-      args = [ "--headless" ];
+    mcpServers = {
+      nixos.command = "${pkgs.mcp-nixos}/bin/mcp-nixos";
+      playwright = {
+        command = "${pkgs.playwright-mcp}/bin/playwright-mcp";
+        args = [ "--headless" ];
+      };
     };
   };
   programs.antigravity-cli.enable = true;
