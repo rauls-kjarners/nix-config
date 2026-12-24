@@ -67,13 +67,12 @@ setup:
 clean-nvim:
     rm -rf ~/.local/share/nvim ~/.local/state/nvim ~/.cache/nvim
 
-# Link WezTerm and Tridactyl configs on the Windows host (UAC prompt), then write tridactylrc and the Windows Terminal fragment there
+# Link the Tridactyl manifest on the Windows host (UAC prompt), then write tridactylrc and the Windows Terminal fragment there
 symlink-windows:
     #!/usr/bin/env bash
     set -euo pipefail
-    dotfiles=$(wslpath -w "{{ projects }}/dotfiles")
     windows=$(wslpath -w "{{ flake }}/windows")
-    script="& { $(cat "{{ flake }}/windows/link-configs.ps1") } -Dotfiles '$dotfiles' -Windows '$windows'"
+    script="& { $(cat "{{ flake }}/windows/link-configs.ps1") } -Windows '$windows'"
     encoded=$(printf '%s' "$script" | iconv -f UTF-8 -t UTF-16LE | base64 -w0)
     powershell.exe -NoProfile -Command "Start-Process powershell -Verb RunAs -ArgumentList '-NoProfile','-EncodedCommand','$encoded'"
     win_home=$(wslpath "$(powershell.exe -NoProfile -Command 'Write-Host -NoNewline $env:USERPROFILE')")
