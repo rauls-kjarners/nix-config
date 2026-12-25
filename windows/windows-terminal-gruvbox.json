@@ -2,6 +2,10 @@
   "profiles": [
     {
       "updates": "<set by just symlink-windows>",
+      "font": {
+        "face": "JetBrainsMono NF",
+        "size": 10
+      },
       "colorScheme": {
         "dark": "Gruvbox Dark Hard",
         "light": "Gruvbox Light Hard"
