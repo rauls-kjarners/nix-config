@@ -52,7 +52,6 @@
       lzd = "lazydocker";
       lzs = "lazysql";
       zj = "zellij attach -c main";
-      agya = "agy --dangerously-skip-permissions";
       dark = "switch_theme --force dark";
       light = "switch_theme --force light";
     };

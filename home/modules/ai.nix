@@ -11,7 +11,6 @@
       };
     };
   };
-  programs.antigravity-cli.enable = true;
 
   # Out-of-store links, so edits made inside the agents land in the dotfiles repo.
   home.file = {
@@ -22,6 +21,5 @@
     ".claude/hooks/git-rule.sh".source = mkConfigLink "private_dot_claude/hooks/git-rule.sh";
     ".claude/skills/code-review-loop".source =
       mkConfigLink "private_dot_claude/skills/code-review-loop";
-    ".gemini/config/AGENTS.md".source = mkConfigLink "dot_gemini/config/AGENTS.md";
   };
 }
