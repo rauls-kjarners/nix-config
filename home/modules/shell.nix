@@ -50,7 +50,6 @@
 
       lzg = "lazygit";
       lzd = "lazydocker";
-      lzs = "lazysql";
       zj = "zellij attach -c main";
       dark = "switch_theme --force dark";
       light = "switch_theme --force light";

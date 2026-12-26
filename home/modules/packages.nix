@@ -53,7 +53,6 @@ let
     pkgs.kubectx
     pkgs.kubernetes-helm
     pkgs.lazydocker
-    pkgs.lazysql
     pkgs.pgcli
     pkgs.postgresql
     pkgs.redis
